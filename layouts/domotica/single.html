@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Title }} en Bilbao | Domótica Lurdev</title>
+    <meta name="description" content="{{ .Description }}" />
+    <link rel="canonical" href="{{ .Permalink }}" />
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <style>html { height: auto; overflow-y: auto; }</style>
+    {{ $schema := dict
+      "@context" "https://schema.org"
+      "@type" "Service"
+      "name" .Title
+      "description" .Description
+      "serviceType" "Domótica"
+      "url" .Permalink
+      "provider" (dict "@type" "Organization" "name" "Lurdev SL" "url" "https://lurdev.com")
+      "areaServed" (slice
+        (dict "@type" "City" "name" "Bilbao")
+        (dict "@type" "AdministrativeArea" "name" "Bizkaia"))
+    }}
+    <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+    {{ partial "head-end.html" . }}
+  </head>
+  <body class="domotica-page">
+
+    {{ partial "header.html" . }}
+
+    <div class="domotica-body">
+
+      <div class="domotica-section domotica-page-intro">
+        <p class="domotica-page-sub">Paquete de domótica &middot; Bilbao y Bizkaia</p>
+        <h1 class="domotica-page-title">{{ .Title }}</h1>
+        <p class="domotica-page-desc">{{ .Params.frase }}</p>
+        <div class="hero-ctas">
+          <button id="contactBtn" class="main-button">Pide presupuesto</button>
+          <a href="/domotica/" class="main-button--outline">Ver todos los paquetes</a>
+        </div>
+      </div>
+
+      <div class="domotica-section">
+        <h2 class="domotica-section-title">El problema</h2>
+        <p class="domotica-page-desc">{{ .Params.problema }}</p>
+      </div>
+
+      <div class="domotica-section">
+        <h2 class="domotica-section-title">Qué incluye</h2>
+        {{ range .Params.incluye }}
+        <div class="domotica-card">
+          <div class="domotica-card-icon">✓</div>
+          <div class="domotica-card-body">
+            <div class="domotica-card-title">{{ .titulo }}</div>
+            <div class="domotica-card-desc">
+              {{ with .texto }}{{ . }}{{ end }}
+              {{ with .pasos }}
+              <ul class="domotica-card-list">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+              {{ end }}
+            </div>
+          </div>
+        </div>
+        {{ end }}
+        {{ with .Params.nota }}<p class="domotica-note">{{ . }}</p>{{ end }}
+      </div>
+
+      <div class="domotica-section">
+        <h2 class="domotica-section-title">Hardware</h2>
+        <p class="domotica-page-desc">{{ .Params.hardware }}</p>
+        <p class="domotica-note">Todos los paquetes incluyen la <a href="/domotica/#base-comun">base común</a>: servidor Home Assistant, red Zigbee y app en el móvil.</p>
+      </div>
+
+      <div class="domotica-section">
+        <h2 class="domotica-section-title">Paquetes relacionados</h2>
+        {{ range .Params.relacionados }}
+          {{ $slug := . }}
+          {{ with site.GetPage (printf "/domotica/%s" $slug) }}
+            {{ partial "paquete-card.html" . }}
+          {{ else }}
+            {{ errorf "%s: no existe el paquete relacionado %q" $.Path $slug }}
+          {{ end }}
+        {{ end }}
+        <a href="/domotica/" class="cmp-back-link">← Volver a Domótica</a>
+      </div>
+
+      <div class="domotica-cta">
+        <p class="domotica-cta-text">¿Te interesa este paquete para tu casa o negocio?</p>
+        <button class="main-button" onclick="document.getElementById('contactModal').style.display='block'">Pide presupuesto</button>
+        <p class="domotica-zone-note">Servicio en Bilbao y Bizkaia &middot; Consulta disponibilidad en otras zonas</p>
+      </div>
+
+    </div>
+
+    {{ partial "footer.html" . }}
+
+    {{ partial "contact-es.html" . }}
+  </body>
+</html>

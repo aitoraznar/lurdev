@@ -977,3 +977,24 @@ body.domotica-page .logo-brand {
     align-items: flex-start;
   }
 }
+
+/* ─── Páginas de paquete ─── */
+h2.domotica-section-title {
+  margin-top: 0;
+}
+
+.domotica-card-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.domotica-note {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.6;
+  margin: 1rem 0 0;
+}
+
+.domotica-note a {
+  color: var(--secondary-color);
+}
