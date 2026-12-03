@@ -381,36 +381,6 @@
 
     {{ partial "footer.html" . }}
 
-    <div id="contactModal" class="modal">
-      <div class="modal-content">
-        <span class="close">&times;</span>
-        <form
-          action="https://formspree.io/f/mvoezepl"
-          method="POST"
-          id="contactForm"
-        >
-          <label for="name">Nombre:</label><br />
-          <input type="text" id="name" name="name" required /><br />
-          <label for="email">Email:</label><br />
-          <input type="email" id="email" name="email" required /><br />
-          <label for="message">Mensaje:</label><br />
-          <textarea id="message" name="message" required></textarea><br />
-          <input type="submit" value="Enviar" class="main-button" />
-        </form>
-      </div>
-    </div>
-
-    <script src="/js/index.js"></script>
-    <script type="text/javascript">
-      window.onload = function(){
-      (function(d, script) {
-      script = d.createElement('script');
-      script.type = 'text/javascript';
-      script.async = true;
-      script.src = 'https://w.app/widget-v1/q7EInK.js';
-      d.getElementsByTagName('head')[0].appendChild(script);
-      }(document));
-      };
-    </script>
+    {{ partial "contact-es.html" . }}
   </body>
 </html>
