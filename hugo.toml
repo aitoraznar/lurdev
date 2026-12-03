@@ -1,6 +1,7 @@
 baseURL = 'https://lurdev.com/'
 languageCode = 'en-us'
 title = 'Lurdev'
+disableKinds = ['taxonomy', 'term']
 
 [services]
   [services.googleAnalytics]
