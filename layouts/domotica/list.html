@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ .Title }}</title>
     <meta name="description" content="{{ .Description }}" />
-    <meta name="keywords" content="domótica, Home Assistant, Zigbee, Bizkaia, País Vasco, automatización hogar, sin suscripciones" />
+    <meta name="keywords" content="domótica, Home Assistant, Zigbee, Bilbao, Bizkaia, automatización hogar, sin suscripciones" />
     <link rel="canonical" href="{{ .Permalink }}" />
     <link rel="stylesheet" href="/css/index.css" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -25,10 +25,16 @@
       },
       "description": "Instalación y configuración de Home Assistant con dispositivos Zigbee para automatización del hogar y negocios. Sin obras, sin cloud obligatorio.",
       "serviceType": "Domótica",
-      "areaServed": {
-        "@type": "State",
-        "name": "País Vasco"
-      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Bilbao"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Bizkaia"
+        }
+      ],
       "offers": [
         {
           "@type": "Offer",
@@ -57,12 +63,51 @@
 
       <!-- HERO -->
       <div class="domotica-section domotica-page-intro">
-        <h1 class="domotica-page-title">Domótica con Home Assistant<br>para tu hogar o negocio</h1>
-        <p class="domotica-page-desc">Sin suscripciones, sin depender de Amazon o Google.<br>Tu hogar, tus datos. Instalamos Home Assistant + Zigbee en viviendas ya construidas &mdash; sin obras.</p>
+        <h1 class="domotica-page-title">Domótica con Home Assistant en Bilbao y Bizkaia</h1>
+        <p class="domotica-page-desc">Automatizamos tu casa con paquetes cerrados: sabes qué hace cada uno, qué aparatos lleva y qué vas a pagar. Todo funciona en local, sin depender de la nube de ningún fabricante.</p>
         <div class="hero-ctas">
-          <button id="contactBtn" class="main-button">Solicitar presupuesto</button>
+          <button id="contactBtn" class="main-button">Pide presupuesto</button>
           <a href="/comparativa-domotica" class="main-button--outline">Ver comparativa con KNX &rarr;</a>
         </div>
+      </div>
+
+      <div class="domotica-section" id="base-comun">
+        <h2 class="domotica-section-title">Base común, incluida en cualquier paquete</h2>
+        <div class="valor-grid">
+          <div class="valor-card">
+            <span class="valor-icon">🖥️</span>
+            <div class="valor-title">Servidor</div>
+            <p class="valor-desc">Servidor Home Assistant instalado y configurado en tu casa.</p>
+          </div>
+          <div class="valor-card">
+            <span class="valor-icon">📡</span>
+            <div class="valor-title">Red Zigbee</div>
+            <p class="valor-desc">Red Zigbee para los sensores y mandos.</p>
+          </div>
+          <div class="valor-card">
+            <span class="valor-icon">📱</span>
+            <div class="valor-title">App en el móvil</div>
+            <p class="valor-desc">Para controlar la casa y recibir avisos.</p>
+          </div>
+        </div>
+        <p class="domotica-note">Para recibir los avisos fuera de casa, la conexión a internet de tu casa tiene que funcionar.</p>
+      </div>
+
+      <div class="domotica-section" id="paquetes">
+        <h2 class="domotica-section-title">Paquetes de automatizaciones</h2>
+        {{ range .RegularPages.ByWeight }}
+          {{ partial "paquete-card.html" . }}
+        {{ end }}
+      </div>
+
+      <div class="domotica-section">
+        <h2 class="domotica-section-title">Cómo trabajamos</h2>
+        <ol class="domotica-pasos">
+          <li>Visita y estudio de la vivienda.</li>
+          <li>Propuesta con los paquetes que encajan y presupuesto cerrado.</li>
+          <li>Instalación y configuración.</li>
+          <li>Formación para usar la app y los mandos.</li>
+        </ol>
       </div>
 
       <!-- PROPUESTA DE VALOR -->
@@ -89,7 +134,7 @@
 
       <!-- PAQUETES DE SERVICIO -->
       <div class="domotica-section">
-        <div class="domotica-section-title">💼&nbsp; Servicios y paquetes</div>
+        <div class="domotica-section-title">💼&nbsp; Packs de instalación</div>
         <div class="paquetes-grid">
 
           <div class="paquete-card">
@@ -234,7 +279,7 @@
           <div class="domotica-card-icon">📶</div>
           <div class="domotica-card-body">
             <div class="domotica-card-title">Funciona sin internet (modo offline)</div>
-            <div class="domotica-card-desc">Al no depender de servidores externos, el sistema sigue operativo aunque el ISP tenga una caída. Tus luces, alarmas, persianas y cerraduras funcionan con la misma fiabilidad que si internet no existiera.</div>
+            <div class="domotica-card-desc">Al no depender de servidores externos, el sistema sigue operativo aunque el ISP tenga una caída. Tus luces, persianas y sensores siguen funcionando dentro de casa.</div>
             <span class="domotica-tag">Resiliencia ante cortes</span>
           </div>
         </div>
@@ -322,7 +367,7 @@
           </div>
           <div class="domotica-summary-item">
             <div class="domotica-summary-label">✕ Dejar de funcionar sin internet</div>
-            <div class="domotica-summary-sub">100% operativo en modo offline</div>
+            <div class="domotica-summary-sub">Las automatizaciones siguen en marcha en casa</div>
           </div>
           <div class="domotica-summary-item">
             <div class="domotica-summary-label">✕ Depender de un fabricante</div>
@@ -341,7 +386,7 @@
           </div>
           <div class="faq-item">
             <div class="faq-q">¿Funciona sin internet?</div>
-            <p class="faq-a">Sí. El sistema es 100% local. Las automatizaciones, los sensores y el control desde la app funcionan aunque tu operador tenga una caída. No dependemos de ningún servidor externo.</p>
+            <p class="faq-a">Sí. El sistema es 100% local. Las automatizaciones, los sensores y el control desde la app funcionan dentro de casa aunque tu operador tenga una caída. Los avisos al móvil cuando estás fuera sí necesitan internet.</p>
           </div>
           <div class="faq-item">
             <div class="faq-q">¿Es compatible con Alexa, Google Home o Apple HomeKit?</div>
@@ -374,7 +419,7 @@
       <div class="domotica-cta">
         <p class="domotica-cta-text">¿Te interesa una instalación en tu vivienda o negocio?</p>
         <button class="main-button" onclick="document.getElementById('contactModal').style.display='block'">Contáctanos</button>
-        <p class="domotica-zone-note">Servicio en Bizkaia y País Vasco &middot; Consulta disponibilidad en otras provincias</p>
+        <p class="domotica-zone-note">Servicio en Bilbao y Bizkaia &middot; Consulta disponibilidad en otras zonas</p>
       </div>
 
     </div>
