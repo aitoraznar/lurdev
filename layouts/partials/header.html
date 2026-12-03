@@ -13,10 +13,9 @@
     </a>
   </div>
   <nav class="site-nav">
-    {{ if .IsHome }}
-      <a href="/domotica">Domótica</a>
-    {{ else }}
+    {{ if not .IsHome }}
       <a href="/">Inicio</a>
     {{ end }}
+    <a href="/domotica/">Domótica</a>
   </nav>
 </header>
